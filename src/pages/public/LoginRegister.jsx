@@ -80,13 +80,13 @@ export default function LoginRegister() {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-[85vh] flex items-center justify-center py-6 sm:py-12 px-3.5 sm:px-6 lg:px-8">
       <div className="max-w-xl w-full space-y-4">
         {/* Back Navigation Bar */}
         <BackButton label="Back to previous page" fallbackPath="/" showDashboardLink={false} />
 
         {/* Main Card */}
-        <div className="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200/90 shadow-xl space-y-6">
+        <div className="bg-white p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xl space-y-5 sm:space-y-6">
           {/* Header */}
           <div className="text-center space-y-2">
             <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-blue-700 flex items-center justify-center text-white shadow-lg shadow-blue-500/25">

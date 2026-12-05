@@ -10,9 +10,9 @@ export default function AdminLayout({ children }) {
   const { stats } = useIssues();
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] bg-slate-100 flex flex-col lg:flex-row">
-      {/* Mobile Top Sub-Bar for Admin (Toggles Sidebar) */}
-      <div className="lg:hidden bg-slate-900 text-white px-4 py-3 flex items-center justify-between border-b border-slate-800 sticky top-20 z-20">
+    <div className="min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] bg-slate-100 flex flex-col lg:flex-row">
+      {/* Mobile & Tablet Top Sub-Bar for Admin (Toggles Sidebar) */}
+      <div className="lg:hidden bg-slate-900 text-white px-4 py-2.5 sm:py-3 flex items-center justify-between border-b border-slate-800 sticky top-16 sm:top-20 z-20">
         <button
           onClick={() => setMobileSidebarOpen(true)}
           className="p-2 rounded-xl bg-slate-800 text-indigo-400 hover:text-white flex items-center gap-2 text-xs font-bold cursor-pointer"
@@ -36,7 +36,7 @@ export default function AdminLayout({ children }) {
       />
 
       {/* Main Admin Page Content */}
-      <div className="flex-1 min-w-0 py-6 sm:py-8">
+      <div className="flex-1 min-w-0 py-4 sm:py-6 lg:py-8 overflow-x-hidden">
         {children}
       </div>
     </div>

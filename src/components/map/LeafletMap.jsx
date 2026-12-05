@@ -33,6 +33,7 @@ export default function LeafletMap({
   center = [13.0827, 80.2707],
   zoom = 13,
   height = '500px',
+  heightClass = '',
   onMarkerClick = null
 }) {
   const mapContainerRef = useRef(null);
@@ -60,7 +61,15 @@ export default function LeafletMap({
       mapInstanceRef.current = map;
     }
 
+    const handleResize = () => {
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.invalidateSize();
+      }
+    };
+    window.addEventListener('resize', handleResize);
+
     return () => {
+      window.removeEventListener('resize', handleResize);
       // Clean up map on unmount
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
@@ -131,7 +140,10 @@ export default function LeafletMap({
   }, [issues]);
 
   return (
-    <div className="relative w-full rounded-xl overflow-hidden border border-slate-200 shadow-sm" style={{ height }}>
+    <div
+      className={`relative w-full rounded-xl overflow-hidden border border-slate-200 shadow-sm ${heightClass}`}
+      style={heightClass ? undefined : { height }}
+    >
       <div ref={mapContainerRef} className="w-full h-full" />
     </div>
   );

@@ -75,18 +75,18 @@ export default function Navbar() {
 
   return (
     <header className="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
-      <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4 h-20">
+      <div className="max-w-[1536px] mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 h-16 sm:h-20">
           {/* Left: Brand Logo */}
-          <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/25 group-hover:scale-105 transition-transform">
-              <MapPin className="w-6 h-6" />
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
+            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/25 group-hover:scale-105 transition-transform shrink-0">
+              <MapPin className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div className="leading-tight">
-              <span className="text-2xl sm:text-[26px] font-black tracking-tight bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 bg-clip-text text-transparent block">
+              <span className="text-lg sm:text-2xl lg:text-[25px] font-black tracking-tight bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 bg-clip-text text-transparent block">
                 CivicTrack
               </span>
-              <span className="hidden sm:block text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span className="hidden sm:block text-[10px] lg:text-xs font-bold uppercase tracking-wider text-slate-500">
                 Municipal Issue Portal
               </span>
             </div>
@@ -106,7 +106,7 @@ export default function Navbar() {
               /* Staff Header Indicator (Navigation is in StaffSidebar) */
               <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                <span className="text-xs font-bold text-amber-900 tracking-wide">
+                <span className="text-xs font-bold text-amber-900 tracking-wide truncate max-w-[320px] xl:max-w-none">
                   Field Maintenance Contractor Portal &bull; {currentUser?.department || 'Operations'}
                 </span>
               </div>
@@ -115,7 +115,7 @@ export default function Navbar() {
               <>
                 <Link
                   to="/"
-                  className={`whitespace-nowrap inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm xl:text-[15px] font-semibold transition ${
+                  className={`whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-xs lg:text-[13px] xl:text-[15px] font-semibold transition ${
                     isActive('/')
                       ? 'text-blue-700 bg-blue-50/90 shadow-xs ring-1 ring-blue-200'
                       : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
@@ -126,25 +126,25 @@ export default function Navbar() {
 
                 <Link
                   to="/map"
-                  className={`whitespace-nowrap inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm xl:text-[15px] font-semibold transition ${
+                  className={`whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-xs lg:text-[13px] xl:text-[15px] font-semibold transition ${
                     isActive('/map')
                       ? 'text-blue-700 bg-blue-50/90 shadow-xs ring-1 ring-blue-200'
                       : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
-                  <MapIcon className="w-[18px] h-[18px] text-blue-600 shrink-0" />
+                  <MapIcon className="w-4 h-4 xl:w-[18px] xl:h-[18px] text-blue-600 shrink-0" />
                   Public Map
                 </Link>
 
                 <Link
                   to="/track"
-                  className={`whitespace-nowrap inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm xl:text-[15px] font-semibold transition ${
+                  className={`whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-xs lg:text-[13px] xl:text-[15px] font-semibold transition ${
                     isActive('/track')
                       ? 'text-blue-700 bg-blue-50/90 shadow-xs ring-1 ring-blue-200'
                       : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
-                  <Search className="w-[18px] h-[18px] text-blue-600 shrink-0" />
+                  <Search className="w-4 h-4 xl:w-[18px] xl:h-[18px] text-blue-600 shrink-0" />
                   Track Code
                 </Link>
 
@@ -152,24 +152,24 @@ export default function Navbar() {
                   <>
                     <Link
                       to="/citizen"
-                      className={`whitespace-nowrap inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm xl:text-[15px] font-semibold transition ${
+                      className={`whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-xs lg:text-[13px] xl:text-[15px] font-semibold transition ${
                         isActive('/citizen')
                           ? 'text-blue-700 bg-blue-50/90 shadow-xs ring-1 ring-blue-200'
                           : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
                       }`}
                     >
-                      <LayoutDashboard className="w-[18px] h-[18px] text-blue-600 shrink-0" />
+                      <LayoutDashboard className="w-4 h-4 xl:w-[18px] xl:h-[18px] text-blue-600 shrink-0" />
                       Dashboard
                     </Link>
                     <Link
                       to="/citizen/my-reports"
-                      className={`whitespace-nowrap inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm xl:text-[15px] font-semibold transition ${
+                      className={`whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-xs lg:text-[13px] xl:text-[15px] font-semibold transition ${
                         isActive('/citizen/my-reports')
                           ? 'text-blue-700 bg-blue-50/90 shadow-xs ring-1 ring-blue-200'
                           : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
                       }`}
                     >
-                      <FileText className="w-[18px] h-[18px] text-blue-600 shrink-0" />
+                      <FileText className="w-4 h-4 xl:w-[18px] xl:h-[18px] text-blue-600 shrink-0" />
                       My Reports
                     </Link>
                   </>
@@ -179,15 +179,16 @@ export default function Navbar() {
           </nav>
 
           {/* Right: Actions, Notifications & Profile */}
-          <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0 ml-auto">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 shrink-0 ml-auto">
             {/* Show "Report Issue" CTA button for Citizens and Public Visitors */}
             {currentUser?.role !== 'admin' && (
               <Link
                 to="/report"
-                className="whitespace-nowrap inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm xl:text-[15px] font-bold shadow-md shadow-blue-500/20 transition-all hover:scale-102"
+                className="whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 xl:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm xl:text-[15px] font-bold shadow-md shadow-blue-500/20 transition-all hover:scale-102"
               >
                 <PlusCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-                <span>Report Issue</span>
+                <span className="hidden min-[400px]:inline sm:hidden">Report</span>
+                <span className="hidden sm:inline">Report Issue</span>
               </Link>
             )}
 
@@ -195,20 +196,20 @@ export default function Navbar() {
             <div className="relative" ref={notifRef}>
               <button
                 onClick={() => setNotifDropdownOpen(!notifDropdownOpen)}
-                className="relative p-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+                className="relative p-2 sm:p-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
                 aria-label="View notifications"
               >
                 <Bell className="w-5 h-5 sm:w-6 sm:h-6" />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center animate-pulse shadow-sm">
+                  <span className="absolute top-1 right-1 sm:top-1.5 sm:right-1.5 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-rose-500 text-white text-[10px] sm:text-[11px] font-bold flex items-center justify-center animate-pulse shadow-sm">
                     {unreadCount}
                   </span>
                 )}
               </button>
 
-              {/* Notification Dropdown */}
+              {/* Notification Dropdown (Mobile & Desktop Safe) */}
               {notifDropdownOpen && (
-                <div className="absolute right-0 mt-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 py-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[4.25rem] sm:top-auto sm:mt-3 w-auto sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 py-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                   <div className="px-5 py-2.5 border-b border-slate-100 flex items-center justify-between">
                     <span className="font-bold text-sm text-slate-900">
                       Notifications ({userNotifications.length})
@@ -323,7 +324,7 @@ export default function Navbar() {
                     logout();
                     navigate('/login');
                   }}
-                  className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 text-xs font-bold transition cursor-pointer shrink-0"
+                  className="hidden sm:flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 text-xs font-bold transition cursor-pointer shrink-0"
                   title="Sign out of account"
                 >
                   <LogOut className="w-4 h-4" />
@@ -333,7 +334,7 @@ export default function Navbar() {
             ) : (
               <Link
                 to="/login"
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition"
+                className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0"
               >
                 Sign In
               </Link>
@@ -342,17 +343,18 @@ export default function Navbar() {
             {/* Mobile menu toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 cursor-pointer"
+              className="lg:hidden p-1.5 sm:p-2 rounded-xl text-slate-700 hover:bg-slate-100 cursor-pointer shrink-0"
+              aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
+              {mobileMenuOpen ? <X className="w-6 h-6 sm:w-7 sm:h-7" /> : <Menu className="w-6 h-6 sm:w-7 sm:h-7" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-slate-200 bg-white px-5 pt-3 pb-6 space-y-2 shadow-lg">
+        <div className="lg:hidden border-t border-slate-200 bg-white px-4 sm:px-6 pt-3 pb-6 space-y-2 shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto">
           {currentUser && (
             <div
               onClick={() => {
@@ -473,6 +475,22 @@ export default function Navbar() {
             >
               Vendor Field Dashboard
             </Link>
+          )}
+
+          {currentUser && (
+            <div className="pt-2 mt-2 border-t border-slate-100">
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  logout();
+                  navigate('/login');
+                }}
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm transition cursor-pointer"
+              >
+                <LogOut className="w-4 h-4" />
+                <span>Sign Out ({currentUser.role})</span>
+              </button>
+            </div>
           )}
         </div>
       )}

@@ -90,26 +90,26 @@ export default function MyReports() {
       </div>
 
       {/* KPI Cards (100% Clickable & Filter Dynamic) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Total Submitted */}
         <div
           onClick={() => handleTabChange('all')}
-          className={`p-5 rounded-2xl border transition-all cursor-pointer shadow-xs flex flex-col justify-between ${
+          className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer shadow-xs flex flex-col justify-between ${
             activeTab === 'all'
               ? 'bg-blue-50/70 border-blue-500 ring-2 ring-blue-200'
               : 'bg-white border-slate-200/90 hover:border-blue-300 hover:shadow-md'
           }`}
           title="Click to view all your reported issues"
         >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase text-slate-500">My Reports</span>
-            <FileText className="w-4 h-4 text-blue-600" />
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] sm:text-xs font-bold uppercase text-slate-500">My Reports</span>
+            <FileText className="w-4 h-4 text-blue-600 shrink-0" />
           </div>
-          <div className="text-2xl font-extrabold text-slate-900 mt-2">{myStats.total}</div>
-          <div className="flex items-center justify-between mt-2 pt-1 border-t border-slate-100">
+          <div className="text-2xl font-extrabold text-slate-900 mt-1.5 sm:mt-2">{myStats.total}</div>
+          <div className="flex flex-wrap items-center justify-between gap-1 mt-2 pt-1 border-t border-slate-100">
             <span className="text-[11px] text-slate-400">Total submitted</span>
             <span className="text-[10px] text-blue-600 font-bold">
-              {activeTab === 'all' ? '● Active' : 'Filter &rarr;'}
+              {activeTab === 'all' ? '● Active' : 'Filter →'}
             </span>
           </div>
         </div>
@@ -117,22 +117,22 @@ export default function MyReports() {
         {/* Awaiting Review */}
         <div
           onClick={() => handleTabChange('pending')}
-          className={`p-5 rounded-2xl border transition-all cursor-pointer shadow-xs flex flex-col justify-between ${
+          className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer shadow-xs flex flex-col justify-between ${
             activeTab === 'pending'
               ? 'bg-indigo-50/70 border-indigo-500 ring-2 ring-indigo-200'
               : 'bg-white border-slate-200/90 hover:border-indigo-300 hover:shadow-md'
           }`}
           title="Click to view reports awaiting municipal review"
         >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase text-indigo-600">Awaiting Review</span>
-            <Clock className="w-4 h-4 text-indigo-500" />
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] sm:text-xs font-bold uppercase text-indigo-600">Awaiting Review</span>
+            <Clock className="w-4 h-4 text-indigo-500 shrink-0" />
           </div>
-          <div className="text-2xl font-extrabold text-indigo-600 mt-2">{myStats.pending}</div>
-          <div className="flex items-center justify-between mt-2 pt-1 border-t border-slate-100">
-            <span className="text-[11px] text-slate-400">Under municipal triage</span>
+          <div className="text-2xl font-extrabold text-indigo-600 mt-1.5 sm:mt-2">{myStats.pending}</div>
+          <div className="flex flex-wrap items-center justify-between gap-1 mt-2 pt-1 border-t border-slate-100">
+            <span className="text-[11px] text-slate-400">Under triage</span>
             <span className="text-[10px] text-indigo-600 font-bold">
-              {activeTab === 'pending' ? '● Active' : 'Filter &rarr;'}
+              {activeTab === 'pending' ? '● Active' : 'Filter →'}
             </span>
           </div>
         </div>
@@ -140,22 +140,22 @@ export default function MyReports() {
         {/* Active Repair */}
         <div
           onClick={() => handleTabChange('progress')}
-          className={`p-5 rounded-2xl border transition-all cursor-pointer shadow-xs flex flex-col justify-between ${
+          className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer shadow-xs flex flex-col justify-between ${
             activeTab === 'progress'
               ? 'bg-amber-50/70 border-amber-500 ring-2 ring-amber-200'
               : 'bg-white border-slate-200/90 hover:border-amber-300 hover:shadow-md'
           }`}
           title="Click to view reports with active repair crews dispatched"
         >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase text-amber-600">Active Repair</span>
-            <Clock className="w-4 h-4 text-amber-500" />
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] sm:text-xs font-bold uppercase text-amber-600">Active Repair</span>
+            <Clock className="w-4 h-4 text-amber-500 shrink-0" />
           </div>
-          <div className="text-2xl font-extrabold text-amber-600 mt-2">{myStats.inProgress}</div>
-          <div className="flex items-center justify-between mt-2 pt-1 border-t border-slate-100">
+          <div className="text-2xl font-extrabold text-amber-600 mt-1.5 sm:mt-2">{myStats.inProgress}</div>
+          <div className="flex flex-wrap items-center justify-between gap-1 mt-2 pt-1 border-t border-slate-100">
             <span className="text-[11px] text-slate-400">Crew dispatched</span>
             <span className="text-[10px] text-amber-600 font-bold">
-              {activeTab === 'progress' ? '● Active' : 'Filter &rarr;'}
+              {activeTab === 'progress' ? '● Active' : 'Filter →'}
             </span>
           </div>
         </div>
@@ -163,22 +163,22 @@ export default function MyReports() {
         {/* Resolved */}
         <div
           onClick={() => handleTabChange('resolved')}
-          className={`p-5 rounded-2xl border transition-all cursor-pointer shadow-xs flex flex-col justify-between ${
+          className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer shadow-xs flex flex-col justify-between ${
             activeTab === 'resolved'
               ? 'bg-emerald-50/70 border-emerald-500 ring-2 ring-emerald-200'
               : 'bg-white border-slate-200/90 hover:border-emerald-300 hover:shadow-md'
           }`}
           title="Click to view verified complete resolutions"
         >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase text-emerald-600">Resolved</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] sm:text-xs font-bold uppercase text-emerald-600">Resolved</span>
+            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
           </div>
-          <div className="text-2xl font-extrabold text-emerald-600 mt-2">{myStats.resolved}</div>
-          <div className="flex items-center justify-between mt-2 pt-1 border-t border-slate-100">
+          <div className="text-2xl font-extrabold text-emerald-600 mt-1.5 sm:mt-2">{myStats.resolved}</div>
+          <div className="flex flex-wrap items-center justify-between gap-1 mt-2 pt-1 border-t border-slate-100">
             <span className="text-[11px] text-slate-400">Verified complete</span>
             <span className="text-[10px] text-emerald-600 font-bold">
-              {activeTab === 'resolved' ? '● Active' : 'Filter &rarr;'}
+              {activeTab === 'resolved' ? '● Active' : 'Filter →'}
             </span>
           </div>
         </div>

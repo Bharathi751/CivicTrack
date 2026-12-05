@@ -17,7 +17,8 @@ export default function LocationPicker({
   longitude,
   address,
   onChange,
-  height = '320px'
+  height = '320px',
+  heightClass = 'h-[240px] sm:h-[300px] lg:h-[340px]'
 }) {
   const mapContainerRef = useRef(null);
   const mapInstanceRef = useRef(null);
@@ -148,7 +149,10 @@ export default function LocationPicker({
       </div>
 
       {/* Map display */}
-      <div className="relative rounded-xl overflow-hidden border border-slate-300 shadow-inner" style={{ height }}>
+      <div
+        className={`relative rounded-xl overflow-hidden border border-slate-300 shadow-inner ${heightClass}`}
+        style={heightClass ? undefined : { height }}
+      >
         <div ref={mapContainerRef} className="w-full h-full" />
       </div>
 

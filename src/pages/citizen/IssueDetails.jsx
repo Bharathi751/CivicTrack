@@ -286,14 +286,14 @@ export default function IssueDetails() {
                 <Wrench className="w-4 h-4 text-purple-600" />
                 Assigned Municipal Contractor / Department
               </h3>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 className="font-bold text-sm text-slate-900">{issue.assigned_to_name}</h4>
                   <span className="text-xs text-slate-500">
                     Assigned on {new Date(issue.assigned_at || issue.updated_at).toLocaleDateString()}
                   </span>
                 </div>
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200 shrink-0">
                   Active Vendor Order
                 </span>
               </div>
@@ -340,7 +340,7 @@ export default function IssueDetails() {
       {/* Admin Assign Modal */}
       {assignModalOpen && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
             <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
               <Shield className="w-5 h-5 text-indigo-600" />
               Assign Issue to Maintenance Vendor
@@ -395,7 +395,7 @@ export default function IssueDetails() {
       {/* Admin Status Modal */}
       {statusModalOpen && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
             <h3 className="font-bold text-base text-slate-900">Change Workflow Status</h3>
             <form onSubmit={handleStatusSubmit} className="space-y-3">
               <div>
@@ -450,7 +450,7 @@ export default function IssueDetails() {
       {/* Vendor Work Progress Modal */}
       {vendorUpdateOpen && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
             <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
               <Wrench className="w-5 h-5 text-amber-600" />
               Vendor Field Progress & Completion Update
@@ -519,7 +519,7 @@ export default function IssueDetails() {
       {/* Citizen Reopen Modal */}
       {reopenModalOpen && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
             <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
               <RotateCcw className="w-5 h-5 text-orange-600" />
               Reopen Civic Report

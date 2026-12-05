@@ -121,17 +121,17 @@ export default function PublicMap() {
       </div>
 
       {/* Main Map & Side List View */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
         <div className="lg:col-span-2">
           <LeafletMap
             issues={filteredIssues}
-            height="580px"
+            heightClass="h-[340px] sm:h-[440px] lg:h-[580px]"
             onMarkerClick={(issue) => setFocusedIssue(issue)}
           />
         </div>
 
         {/* Side issues list */}
-        <div className="h-[580px] bg-white rounded-2xl border border-slate-200 shadow-xs flex flex-col p-4">
+        <div className="h-[420px] sm:h-[480px] lg:h-[580px] bg-white rounded-2xl border border-slate-200 shadow-xs flex flex-col p-4">
           <div className="pb-3 border-b border-slate-200 flex items-center justify-between">
             <span className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
               <Layers className="w-4 h-4 text-blue-600" />

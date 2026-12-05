@@ -90,34 +90,34 @@ export default function TrackIssue() {
   const currentStep = matchedIssue ? getStepProgress(matchedIssue.status) : 0;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
       {/* Back Navigation Bar */}
       <BackButton label="Back to previous page" showDashboardLink={true} />
 
       {/* Search Header */}
       <div className="text-center space-y-3">
-        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
           Public Issue Tracking Portal
         </h1>
-        <p className="text-sm text-slate-500 max-w-lg mx-auto">
+        <p className="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto">
           Enter your unique Tracking Code to check live municipal status, assigned vendor, and timeline logs.
         </p>
 
         <form onSubmit={handleSearch} className="max-w-md mx-auto pt-2">
-          <div className="flex rounded-xl bg-white border-2 border-blue-600 p-1 shadow-sm">
+          <div className="flex flex-col min-[400px]:flex-row gap-2 min-[400px]:gap-0 rounded-xl bg-white border-2 border-blue-600 p-1 shadow-sm">
             <div className="relative flex-1 flex items-center pl-3">
-              <Search className="w-5 h-5 text-slate-400" />
+              <Search className="w-5 h-5 text-slate-400 shrink-0" />
               <input
                 type="text"
                 placeholder="e.g. TRK-2026-101"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                className="w-full bg-transparent border-0 px-3 py-2 text-slate-900 placeholder-slate-400 focus:outline-hidden text-sm uppercase font-mono"
+                className="w-full bg-transparent border-0 px-3 py-2 text-slate-900 placeholder-slate-400 focus:outline-hidden text-sm uppercase font-mono min-w-0"
               />
             </div>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition cursor-pointer"
+              className="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition cursor-pointer shrink-0"
             >
               Search
             </button>
@@ -196,29 +196,29 @@ export default function TrackIssue() {
 
           {/* Stepper Progress Bar */}
           {matchedIssue.status !== 'rejected' && (
-            <div className="px-6 py-4 border-b border-slate-100">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-4">
+            <div className="px-4 sm:px-6 py-4 border-b border-slate-100">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-3 sm:mb-4">
                 Resolution Workflow Stage:
               </span>
-              <div className="grid grid-cols-5 gap-2 text-center">
+              <div className="grid grid-cols-5 gap-1.5 sm:gap-2 text-center">
                 {[
-                  { label: 'Reported', step: 1 },
-                  { label: 'Under Review', step: 2 },
-                  { label: 'Assigned', step: 3 },
-                  { label: 'In Progress', step: 4 },
-                  { label: 'Resolved', step: 5 }
+                  { label: 'Reported', shortLabel: 'Reported', step: 1 },
+                  { label: 'Under Review', shortLabel: 'Review', step: 2 },
+                  { label: 'Assigned', shortLabel: 'Assigned', step: 3 },
+                  { label: 'In Progress', shortLabel: 'Progress', step: 4 },
+                  { label: 'Resolved', shortLabel: 'Resolved', step: 5 }
                 ].map((s) => {
                   const isComplete = currentStep >= s.step;
                   const isCurrent = currentStep === s.step;
                   return (
-                    <div key={s.step} className="space-y-2">
+                    <div key={s.step} className="space-y-1.5 sm:space-y-2">
                       <div
                         className={`h-2 rounded-full transition-all ${
                           isComplete ? 'bg-emerald-500' : 'bg-slate-200'
                         }`}
                       />
                       <span
-                        className={`text-[11px] font-semibold block ${
+                        className={`text-[10px] sm:text-[11px] font-semibold block leading-tight ${
                           isCurrent
                             ? 'text-blue-600'
                             : isComplete
@@ -226,7 +226,8 @@ export default function TrackIssue() {
                             : 'text-slate-400'
                         }`}
                       >
-                        {s.label}
+                        <span className="sm:hidden">{s.shortLabel}</span>
+                        <span className="hidden sm:inline">{s.label}</span>
                       </span>
                     </div>
                   );

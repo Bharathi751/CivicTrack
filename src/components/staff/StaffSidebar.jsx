@@ -237,14 +237,14 @@ export default function StaffSidebar({ mobileOpen, setMobileOpen }) {
         <NavContent />
       </aside>
 
-      {/* Mobile Drawer Backdrop & Sidebar */}
+      {/* Mobile & Tablet Drawer Backdrop & Sidebar */}
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
           <div
             className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="relative flex-1 flex flex-col max-w-xs w-full">
+          <div className="relative flex-1 flex flex-col max-w-[280px] sm:max-w-xs w-full h-full">
             <NavContent />
           </div>
         </div>

@@ -151,12 +151,12 @@ export default function AllReports() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
           <Link
             to="/admin/vendors"
             className="px-3.5 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold hover:bg-amber-100 transition flex items-center gap-1.5 cursor-pointer"
           >
-            <Wrench className="w-3.5 h-3.5" />
+            <Wrench className="w-3.5 h-3.5 shrink-0" />
             <span>Manage Vendors ({staffMembers.length})</span>
           </Link>
           <Link
@@ -381,9 +381,89 @@ export default function AllReports() {
         )}
       </div>
 
-      {/* Master Reports Table */}
+      {/* Master Reports: Responsive Cards (Phones & Small Tablets) + Full Table (Laptops & Landscape Tablets) */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* Mobile & Portrait Tablet Card View */}
+        <div className="md:hidden divide-y divide-slate-100">
+          {filtered.length === 0 ? (
+            <div className="py-12 px-4 text-center text-slate-400 space-y-2">
+              <ShieldAlert className="w-8 h-8 text-slate-300 mx-auto" />
+              <p className="font-semibold text-sm">No complaints match your active filters.</p>
+              {hasActiveFilters && (
+                <button
+                  onClick={handleClearFilters}
+                  className="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-xs cursor-pointer inline-flex items-center gap-1"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Clear All Filters</span>
+                </button>
+              )}
+            </div>
+          ) : (
+            filtered.map((issue) => (
+              <div key={issue.issue_id} className="p-4 space-y-3 hover:bg-slate-50/70 transition-colors">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Link
+                    to={`/issue/${issue.issue_id}`}
+                    className="font-mono text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded hover:underline"
+                  >
+                    {issue.tracking_code}
+                  </Link>
+                  <div className="flex items-center gap-1.5">
+                    <PriorityBadge priority={issue.priority} />
+                    <StatusBadge status={issue.status} />
+                  </div>
+                </div>
+
+                <Link to={`/issue/${issue.issue_id}`} className="block space-y-1">
+                  <h3 className="font-bold text-sm text-slate-900 leading-snug">{issue.title}</h3>
+                  <p className="text-xs text-slate-500">{issue.address}</p>
+                </Link>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 pt-1">
+                  <span className="font-semibold bg-slate-100 px-2 py-0.5 rounded">{issue.category_name}</span>
+                  {issue.assigned_to_name ? (
+                    <span className="text-purple-800 font-semibold flex items-center gap-1">
+                      <UserCheck className="w-3.5 h-3.5 text-purple-600" />
+                      <span className="truncate max-w-[160px]">{issue.assigned_to_name}</span>
+                    </span>
+                  ) : (
+                    <button
+                      onClick={() => handleOpenAssign(issue)}
+                      className="text-amber-700 font-semibold bg-amber-50 px-2 py-0.5 rounded border border-amber-200 cursor-pointer"
+                    >
+                      + Unassigned
+                    </button>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100">
+                  <button
+                    onClick={() => handleOpenAssign(issue)}
+                    className="py-2 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-bold text-xs transition cursor-pointer text-center"
+                  >
+                    Assign
+                  </button>
+                  <button
+                    onClick={() => handleOpenStatus(issue)}
+                    className="py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs transition cursor-pointer text-center"
+                  >
+                    Status
+                  </button>
+                  <Link
+                    to={`/issue/${issue.issue_id}`}
+                    className="py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-bold text-xs transition text-center block"
+                  >
+                    View &rarr;
+                  </Link>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Tablet Landscape & Desktop Table View */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
             <thead className="bg-slate-50 text-slate-500 uppercase font-bold text-[10px] tracking-wider border-b border-slate-200">
               <tr>
@@ -506,7 +586,7 @@ export default function AllReports() {
       {/* Quick Assign Modal */}
       {modalType === 'assign' && activeIssue && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl p-6 space-y-4">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto border border-slate-200 shadow-2xl p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2 text-indigo-700 font-bold text-sm">
                 <Wrench className="w-4 h-4" />
@@ -590,7 +670,7 @@ export default function AllReports() {
       {/* Quick Status Modal */}
       {modalType === 'status' && activeIssue && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl p-6 space-y-4">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto border border-slate-200 shadow-2xl p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2 text-indigo-700 font-bold text-sm">
                 <ShieldAlert className="w-4 h-4" />

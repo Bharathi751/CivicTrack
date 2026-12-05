@@ -49,11 +49,11 @@ export default function AdminDashboard() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 space-y-6 sm:space-y-8">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-slate-800">
+      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl sm:rounded-3xl p-5 sm:p-8 text-white shadow-xl flex flex-col xl:flex-row items-start xl:items-center justify-between gap-5 sm:gap-6 border border-slate-800">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-xs font-semibold text-indigo-300">
-            <Building2 className="w-3.5 h-3.5" />
-            Metropolitan Civic Administration & Triage Console
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-[11px] sm:text-xs font-semibold text-indigo-300">
+            <Building2 className="w-3.5 h-3.5 shrink-0" />
+            <span>Metropolitan Civic Administration & Triage Console</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Municipal Command Center
@@ -63,33 +63,33 @@ export default function AdminDashboard() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full xl:w-auto">
           <Link
             to="/admin/vendors"
-            className="px-3.5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md transition flex items-center gap-1.5 cursor-pointer hover:scale-102"
+            className="px-3 sm:px-3.5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer hover:scale-102"
           >
-            <HardHat className="w-4 h-4" />
-            <span>Vendors & Staff ({staffMembers.length})</span>
+            <HardHat className="w-4 h-4 shrink-0" />
+            <span className="truncate">Vendors & Staff ({staffMembers.length})</span>
           </Link>
           <Link
             to="/admin/reports"
-            className="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition flex items-center gap-1.5 cursor-pointer hover:scale-102"
+            className="px-3 sm:px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer hover:scale-102"
           >
-            <ShieldAlert className="w-4 h-4" />
-            <span>Triage Queue ({stats.reported + stats.underReview})</span>
+            <ShieldAlert className="w-4 h-4 shrink-0" />
+            <span className="truncate">Triage Queue ({stats.reported + stats.underReview})</span>
           </Link>
           <Link
             to="/admin/duplicates"
-            className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer hover:scale-102"
+            className="px-3 sm:px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer hover:scale-102"
           >
-            <CopyCheck className="w-4 h-4 text-amber-400" />
+            <CopyCheck className="w-4 h-4 text-amber-400 shrink-0" />
             <span>Duplicates</span>
           </Link>
           <Link
             to="/admin/hotspots"
-            className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer hover:scale-102"
+            className="px-3 sm:px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer hover:scale-102"
           >
-            <Flame className="w-4 h-4 text-rose-400" />
+            <Flame className="w-4 h-4 text-rose-400 shrink-0" />
             <span>Hotspots</span>
           </Link>
         </div>
@@ -216,9 +216,9 @@ export default function AdminDashboard() {
       {/* Urgent Hazard Alert (if any active) */}
       {urgentHazards.length > 0 && (
         <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 sm:p-5 shadow-xs">
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-lg bg-rose-600 text-white">
+              <span className="p-1.5 rounded-lg bg-rose-600 text-white shrink-0">
                 <AlertTriangle className="w-4 h-4" />
               </span>
               <h2 className="text-sm sm:text-base font-extrabold text-rose-900">
@@ -227,7 +227,7 @@ export default function AdminDashboard() {
             </div>
             <Link
               to="/admin/reports?priority=urgent"
-              className="text-xs font-bold text-rose-700 hover:text-rose-900 flex items-center gap-1 cursor-pointer"
+              className="text-xs font-bold text-rose-700 hover:text-rose-900 flex items-center gap-1 cursor-pointer shrink-0"
             >
               <span>View All Urgent Hazards</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -267,14 +267,14 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
         {/* Left (2 cols): Unreviewed Reports Queue */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-              <Clock className="w-4 h-4 text-indigo-600" />
-              Incoming Reports Awaiting Triage & Assignment
+              <Clock className="w-4 h-4 text-indigo-600 shrink-0" />
+              <span>Incoming Reports Awaiting Triage & Assignment</span>
             </h2>
             <Link
               to="/admin/reports"
-              className="text-xs font-bold text-indigo-600 hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-bold text-indigo-600 hover:underline flex items-center gap-1 cursor-pointer shrink-0"
             >
               <span>View Full Master Queue</span>
               <ArrowRight className="w-3 h-3" />
@@ -290,13 +290,13 @@ export default function AdminDashboard() {
               unreviewedIssues.map((issue) => (
                 <div
                   key={issue.issue_id}
-                  className="p-4 hover:bg-slate-50 transition flex items-center justify-between gap-4 group"
+                  className="p-4 hover:bg-slate-50 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 group"
                 >
                   <Link
                     to={`/issue/${issue.issue_id}`}
                     className="space-y-1 min-w-0 flex-1 cursor-pointer"
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                       <span className="font-mono text-[10px] font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">
                         {issue.tracking_code}
                       </span>
@@ -309,7 +309,7 @@ export default function AdminDashboard() {
                     <p className="text-[11px] text-slate-500 truncate">{issue.address}</p>
                   </Link>
 
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                     <StatusBadge status={issue.status} />
                     <Link
                       to={`/issue/${issue.issue_id}`}
@@ -325,17 +325,17 @@ export default function AdminDashboard() {
           </div>
 
           {/* Vendor Workload Snapshot */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
+          <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <HardHat className="w-4 h-4 text-amber-600" />
+                <HardHat className="w-4 h-4 text-amber-600 shrink-0" />
                 <h3 className="font-extrabold text-sm text-slate-900">
                   Enrolled Maintenance Contractors Workload
                 </h3>
               </div>
               <Link
                 to="/admin/vendors"
-                className="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1 cursor-pointer shrink-0"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add / Manage Vendors</span>

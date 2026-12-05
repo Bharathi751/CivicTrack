@@ -218,7 +218,7 @@ export default function ReportIssue() {
               A very similar complaint has already been reported near this location:
             </p>
             {potentialDuplicates.map((dup) => (
-              <div key={dup.candidate.issue_id} className="bg-white/80 p-2.5 rounded-lg border border-amber-200 flex items-center justify-between gap-3 text-xs">
+              <div key={dup.candidate.issue_id} className="bg-white/80 p-2.5 rounded-lg border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                 <div>
                   <span className="font-mono text-[10px] font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded mr-2">
                     {dup.candidate.tracking_code}
@@ -352,18 +352,18 @@ export default function ReportIssue() {
         </div>
 
         {/* Submit Action */}
-        <div className="pt-4 border-t border-slate-200 flex items-center justify-end gap-3">
+        <div className="pt-4 border-t border-slate-200 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3">
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50"
+            className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50 text-center cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs shadow-md transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {submitting ? 'Registering Report...' : 'Submit Civic Report'}
             <ArrowRight className="w-4 h-4" />

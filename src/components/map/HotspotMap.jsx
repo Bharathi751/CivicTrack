@@ -196,29 +196,29 @@ export default function HotspotMap({ issues = [], categories = [] }) {
 
       {/* Map container with side inspection panel */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 h-[520px] rounded-xl overflow-hidden border border-slate-200 shadow-sm relative">
+        <div className="lg:col-span-2 h-[340px] sm:h-[440px] lg:h-[520px] rounded-xl overflow-hidden border border-slate-200 shadow-sm relative">
           <div ref={mapContainerRef} className="w-full h-full" />
           
           {/* Map Legend */}
-          <div className="absolute bottom-3 left-3 z-[1000] bg-white/95 backdrop-blur-xs p-2.5 rounded-lg border border-slate-200 shadow-md text-[11px] space-y-1">
+          <div className="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3 z-[1000] bg-white/95 backdrop-blur-xs p-2 sm:p-2.5 rounded-lg border border-slate-200 shadow-md text-[10px] sm:text-[11px] space-y-1 max-w-[200px] sm:max-w-none">
             <div className="font-bold text-slate-700 mb-1">Density Legend:</div>
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-rose-600"></span>
-              <span className="text-slate-600">High Concentration (3+ issues)</span>
+              <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-rose-600 shrink-0"></span>
+              <span className="text-slate-600">High (3+ issues)</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-orange-500"></span>
+              <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-orange-500 shrink-0"></span>
               <span className="text-slate-600">Medium (2 issues)</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-blue-500"></span>
-              <span className="text-slate-600">Isolated Unresolved (1 issue)</span>
+              <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-blue-500 shrink-0"></span>
+              <span className="text-slate-600">Isolated (1 issue)</span>
             </div>
           </div>
         </div>
 
         {/* Cluster Inspector Sidebar */}
-        <div className="h-[520px] bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col p-4">
+        <div className="h-[380px] sm:h-[440px] lg:h-[520px] bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col p-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-200">
             <span className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
               <Layers className="w-4 h-4 text-indigo-600" />

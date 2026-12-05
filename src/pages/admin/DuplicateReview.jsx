@@ -100,12 +100,12 @@ export default function DuplicateReview() {
         {/* Algorithm Formula Banner as specified in PDF Section 17 */}
         <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs text-slate-600 flex items-start gap-2.5">
           <Info className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-          <div>
+          <div className="min-w-0 flex-1">
             <strong className="text-slate-800">Section 17 Formula Implementation: </strong>
-            <code className="text-indigo-700 bg-white px-2 py-0.5 rounded border border-slate-200 font-mono text-[11px]">
+            <code className="text-indigo-700 bg-white px-2 py-0.5 rounded border border-slate-200 font-mono text-[11px] break-words inline-block max-w-full mt-1 sm:mt-0">
               Duplicate Score = 0.4 × Location Sim + 0.3 × Category Sim + 0.3 × Text Sim
             </code>
-            <span className="block text-[11px] text-slate-500 mt-0.5">
+            <span className="block text-[11px] text-slate-500 mt-1">
               Administrators review candidates manually. Do not merge reports solely based on proximity without verifying description details.
             </span>
           </div>
@@ -126,43 +126,43 @@ export default function DuplicateReview() {
           {candidatePairs.map((pair) => (
             <div
               key={pair.pairKey}
-              className="bg-white rounded-2xl border-2 border-slate-200 shadow-md p-6 space-y-6"
+              className="bg-white rounded-2xl border-2 border-slate-200 shadow-md p-4 sm:p-6 space-y-5 sm:space-y-6"
             >
               {/* Score header */}
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-amber-500 to-rose-500 text-white font-extrabold flex flex-col items-center justify-center text-sm shadow">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-amber-500 to-rose-500 text-white font-extrabold flex flex-col items-center justify-center text-sm shadow shrink-0">
                     <span>{pair.scorePercent}%</span>
                     <span className="text-[9px] uppercase font-normal opacity-90">Match</span>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="font-bold text-sm text-slate-900">
                       Potential Duplicate Conflict Detected
                     </h3>
-                    <div className="flex items-center gap-3 text-xs text-slate-500 mt-0.5">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 mt-0.5">
                       <span>Distance: <strong className="text-slate-800">{pair.distanceMeters}m</strong> apart</span>
-                      <span>•</span>
+                      <span className="hidden sm:inline">•</span>
                       <span>Category Sim: <strong className="text-slate-800">{pair.catSim}%</strong></span>
-                      <span>•</span>
+                      <span className="hidden sm:inline">•</span>
                       <span>Text Overlap: <strong className="text-slate-800">{pair.textSim}%</strong></span>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                   <button
                     onClick={() => handleDismiss(pair.pairKey)}
-                    className="px-3.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold flex items-center gap-1 transition"
+                    className="flex-1 sm:flex-initial justify-center px-3.5 py-2 sm:py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold flex items-center gap-1 transition cursor-pointer"
                   >
-                    <X className="w-3.5 h-3.5 text-slate-400" />
-                    Dismiss (Distinct Issue)
+                    <X className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <span>Dismiss</span>
                   </button>
                   <button
                     onClick={() => setConfirmModalPair(pair)}
-                    className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1 shadow-sm transition"
+                    className="flex-1 sm:flex-initial justify-center px-4 py-2 sm:py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1 shadow-sm transition cursor-pointer"
                   >
-                    <Check className="w-3.5 h-3.5" />
-                    Confirm Duplicate & Merge
+                    <Check className="w-3.5 h-3.5 shrink-0" />
+                    <span>Confirm & Merge</span>
                   </button>
                 </div>
               </div>
