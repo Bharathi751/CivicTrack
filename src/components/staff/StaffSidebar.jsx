@@ -233,8 +233,10 @@ export default function StaffSidebar({ mobileOpen, setMobileOpen }) {
   return (
     <>
       {/* Desktop Permanent Sidebar */}
-      <aside className="hidden lg:block w-64 xl:w-72 shrink-0 sticky top-20 h-[calc(100vh-5rem)] z-30">
-        <NavContent />
+      <aside className="hidden lg:block w-64 xl:w-72 shrink-0 bg-slate-900 border-r border-slate-800 z-30">
+        <div className="sticky top-16 sm:top-20 h-[calc(100vh-4rem)] sm:h-[calc(100vh-5rem)]">
+          <NavContent />
+        </div>
       </aside>
 
       {/* Mobile & Tablet Drawer Backdrop & Sidebar */}

@@ -43,7 +43,7 @@ export default function StaffLayout({ children }) {
       />
 
       {/* Main Staff Page Content */}
-      <div className="flex-1 min-w-0 py-4 sm:py-6 lg:py-8 overflow-x-hidden">
+      <div className="flex-1 min-w-0 py-4 sm:py-6 lg:py-8 overflow-x-clip">
         {children}
       </div>
     </div>
