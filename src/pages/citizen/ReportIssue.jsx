@@ -4,6 +4,7 @@ import { useIssues } from '../../context/IssueContext';
 import { useAuth } from '../../context/AuthContext';
 import LocationPicker from '../../components/map/LocationPicker';
 import BackButton from '../../components/common/BackButton';
+import CameraCaptureModal from '../../components/common/CameraCaptureModal';
 import { findDuplicateCandidates } from '../../utils/duplicateDetector';
 import {
   MapPin,
@@ -53,6 +54,8 @@ export default function ReportIssue() {
   const [longitude, setLongitude] = useState(80.2707);
   const [address, setAddress] = useState('Anna Salai Metro Gate 2, Thousand Lights');
   const [imagePreview, setImagePreview] = useState(SAMPLE_PHOTO_PRESETS[0].url);
+  const [cameraModalOpen, setCameraModalOpen] = useState(false);
+  const [photoSource, setPhotoSource] = useState('preset');
   const [submitting, setSubmitting] = useState(false);
   const [createdIssue, setCreatedIssue] = useState(null);
 
@@ -70,13 +73,38 @@ export default function ReportIssue() {
     return findDuplicateCandidates(tempIssue, issues).slice(0, 2);
   }, [title, description, categoryId, latitude, longitude, issues]);
 
-  const handleFileUpload = (e) => {
-    const file = e.target.files[0];
+  const handleFileUpload = (e, sourceType = 'upload') => {
+    const file = e.target.files?.[0];
     if (!file) return;
 
     const reader = new FileReader();
     reader.onloadend = () => {
-      setImagePreview(reader.result);
+      const img = new Image();
+      img.onload = () => {
+        const MAX_DIM = 1200;
+        let w = img.width;
+        let h = img.height;
+        if (w > MAX_DIM || h > MAX_DIM) {
+          if (w >= h) {
+            h = Math.round((h * MAX_DIM) / w);
+            w = MAX_DIM;
+          } else {
+            w = Math.round((w * MAX_DIM) / h);
+            h = MAX_DIM;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        setImagePreview(canvas.toDataURL('image/jpeg', 0.85));
+        setPhotoSource(sourceType);
+      };
+      img.onerror = () => {
+        setImagePreview(reader.result);
+        setPhotoSource(sourceType);
+      };
+      img.src = reader.result;
     };
     reader.readAsDataURL(file);
   };
@@ -284,21 +312,54 @@ export default function ReportIssue() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-2">
-                Upload Custom Photo
+                Capture Live Camera Photo or Upload
               </label>
-              <div className="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center hover:border-blue-500 transition bg-slate-50">
-                <Camera className="w-8 h-8 text-slate-400 mx-auto mb-2" />
-                <label className="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold cursor-pointer hover:bg-blue-700 inline-block mb-1">
-                  Browse Image
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleFileUpload}
-                    className="hidden"
-                  />
-                </label>
+              <div className="border-2 border-dashed border-slate-300 rounded-xl p-5 text-center hover:border-blue-500 transition bg-slate-50 space-y-3">
+                <div className="w-12 h-12 mx-auto rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                  <Camera className="w-6 h-6" />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  {/* Direct Live Camera Capture Button (Opens Camera Viewfinder) */}
+                  <button
+                    type="button"
+                    onClick={() => setCameraModalOpen(true)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-bold cursor-pointer shadow-sm flex items-center justify-center gap-2 transition"
+                  >
+                    <Camera className="w-4 h-4 shrink-0" />
+                    <span>Take Picture with Camera</span>
+                  </button>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    {/* Direct Native Mobile Camera Input */}
+                    <label className="px-2.5 py-2 rounded-xl bg-white border border-slate-300 hover:border-blue-400 hover:bg-blue-50/50 text-slate-700 text-[11px] font-bold cursor-pointer flex items-center justify-center gap-1.5 transition">
+                      <Camera className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                      <span>Device Cam</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        capture="environment"
+                        onChange={(e) => handleFileUpload(e, 'camera')}
+                        className="hidden"
+                      />
+                    </label>
+
+                    {/* Gallery / File Browser */}
+                    <label className="px-2.5 py-2 rounded-xl bg-white border border-slate-300 hover:border-blue-400 hover:bg-blue-50/50 text-slate-700 text-[11px] font-bold cursor-pointer flex items-center justify-center gap-1.5 transition">
+                      <Upload className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                      <span>Browse File</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => handleFileUpload(e, 'upload')}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+                </div>
+
                 <span className="text-[10px] text-slate-400 block">
-                  PNG, JPG, or WEBP up to 5MB
+                  Tap "Take Picture with Camera" for live capture or "Device Cam" on mobile.
                 </span>
               </div>
             </div>
@@ -312,7 +373,10 @@ export default function ReportIssue() {
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => setImagePreview(preset.url)}
+                    onClick={() => {
+                      setImagePreview(preset.url);
+                      setPhotoSource('preset');
+                    }}
                     className={`p-1 rounded-lg border text-left overflow-hidden transition cursor-pointer ${
                       imagePreview === preset.url
                         ? 'ring-2 ring-blue-600 border-blue-600'
@@ -339,11 +403,20 @@ export default function ReportIssue() {
               <img
                 src={imagePreview}
                 alt="Selected Preview"
-                className="w-20 h-20 rounded-lg object-cover border border-slate-200"
+                className="w-20 h-20 rounded-lg object-cover border border-slate-200 shrink-0"
               />
-              <div className="text-xs">
-                <span className="font-bold text-slate-800 block">Photo Attached</span>
-                <span className="text-slate-500 text-[11px]">
+              <div className="text-xs min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-bold text-slate-800">Photo Attached</span>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-100 text-blue-700">
+                    {photoSource === 'camera'
+                      ? 'Camera Capture'
+                      : photoSource === 'upload'
+                      ? 'Uploaded File'
+                      : 'Sample Preset'}
+                  </span>
+                </div>
+                <span className="text-slate-500 text-[11px] block mt-0.5">
                   This image will be stored with your report and visible to municipal inspectors and repair vendors.
                 </span>
               </div>
@@ -370,6 +443,18 @@ export default function ReportIssue() {
           </button>
         </div>
       </form>
+
+      {/* Live Camera Capture Modal */}
+      {cameraModalOpen && (
+        <CameraCaptureModal
+          isOpen={cameraModalOpen}
+          onClose={() => setCameraModalOpen(false)}
+          onCapture={(capturedImg) => {
+            setImagePreview(capturedImg);
+            setPhotoSource('camera');
+          }}
+        />
+      )}
 
       {/* Success Modal */}
       {createdIssue && (
