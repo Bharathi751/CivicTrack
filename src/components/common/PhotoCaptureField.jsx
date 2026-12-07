@@ -16,6 +16,7 @@ export default function PhotoCaptureField({
   value,
   onChange,
   presets = [],
+  presetLabel = 'Or choose a quick field photo preset:',
   allowClear = false,
   accentColor = 'blue'
 }) {
@@ -147,7 +148,7 @@ export default function PhotoCaptureField({
       {presets.length > 0 && (
         <div className="space-y-1.5">
           <span className="text-[11px] font-semibold text-slate-500 block">
-            Or choose a quick completion preset:
+            {presetLabel}
           </span>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {presets.map((photo, idx) => (

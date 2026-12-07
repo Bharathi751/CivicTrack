@@ -8,6 +8,7 @@ import Timeline from '../../components/issues/Timeline';
 import LeafletMap from '../../components/map/LeafletMap';
 import BackButton from '../../components/common/BackButton';
 import PhotoCaptureField from '../../components/common/PhotoCaptureField';
+import { COMPLETION_PHOTO_PRESETS, PROGRESS_PHOTO_PRESETS } from '../../data/photoPresets';
 import {
   MapPin,
   Calendar,
@@ -53,9 +54,7 @@ export default function IssueDetails() {
   const [vendorNotes, setVendorNotes] = useState('');
   const [vendorStatus, setVendorStatus] = useState('in_progress');
   const [vendorProgressPhoto, setVendorProgressPhoto] = useState(null);
-  const [vendorPhoto, setVendorPhoto] = useState(
-    'https://images.unsplash.com/photo-1584467735871-8e85353a8413?auto=format&fit=crop&w=800&q=80'
-  );
+  const [vendorPhoto, setVendorPhoto] = useState(COMPLETION_PHOTO_PRESETS[0].url);
 
   const [reopenModalOpen, setReopenModalOpen] = useState(false);
   const [reopenReason, setReopenReason] = useState('');
@@ -508,15 +507,19 @@ export default function IssueDetails() {
                   helperText="Take a picture with camera or attach an image showing active work on site."
                   value={vendorProgressPhoto}
                   onChange={setVendorProgressPhoto}
+                  presets={PROGRESS_PHOTO_PRESETS}
+                  presetLabel="Or attach a site progress preset:"
                   allowClear={true}
                   accentColor="amber"
                 />
               ) : (
                 <PhotoCaptureField
                   label="Proof of Completion Photo (After-Repair)"
-                  helperText="Take a finishing photo with camera or upload after-repair proof."
+                  helperText="Take a finishing photo with camera, upload from device, or choose a repair preset."
                   value={vendorPhoto}
                   onChange={setVendorPhoto}
+                  presets={COMPLETION_PHOTO_PRESETS}
+                  presetLabel="Or choose a quick completion preset:"
                   accentColor="emerald"
                 />
               )}

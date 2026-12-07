@@ -5,6 +5,7 @@ import StatusBadge from '../../components/common/StatusBadge';
 import PriorityBadge from '../../components/common/PriorityBadge';
 import LeafletMap from '../../components/map/LeafletMap';
 import PhotoCaptureField from '../../components/common/PhotoCaptureField';
+import { COMPLETION_PHOTO_PRESETS, PROGRESS_PHOTO_PRESETS } from '../../data/photoPresets';
 import {
   Wrench,
   CheckCircle2,
@@ -17,21 +18,6 @@ import {
   FileCheck
 } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
-
-const COMPLETION_PHOTOS = [
-  {
-    name: 'Asphalt Patch Reinstated',
-    url: 'https://images.unsplash.com/photo-1584467735871-8e85353a8413?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    name: 'Sanitation Cleaned & Cleared',
-    url: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    name: 'Streetlight LED Replaced',
-    url: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80'
-  }
-];
 
 export default function StaffDashboard() {
   const { currentUser } = useAuth();
@@ -57,7 +43,7 @@ export default function StaffDashboard() {
   const [targetStatus, setTargetStatus] = useState('in_progress');
   const [workNotes, setWorkNotes] = useState('');
   const [progressImage, setProgressImage] = useState(null);
-  const [completionImage, setCompletionImage] = useState(COMPLETION_PHOTOS[0].url);
+  const [completionImage, setCompletionImage] = useState(COMPLETION_PHOTO_PRESETS[0].url);
 
   const filteredIssues = assignedIssues.filter((i) => {
     if (activeTab === 'active') return ['assigned', 'in_progress', 'reopened'].includes(i.status);
@@ -78,7 +64,7 @@ export default function StaffDashboard() {
     setTargetStatus(issue.status === 'assigned' ? 'in_progress' : 'resolved');
     setWorkNotes(issue.work_notes || '');
     setProgressImage(issue.progress_image || null);
-    setCompletionImage(issue.completion_image || COMPLETION_PHOTOS[0].url);
+    setCompletionImage(issue.completion_image || COMPLETION_PHOTO_PRESETS[0].url);
     setUpdateModalOpen(true);
   };
 
@@ -466,16 +452,19 @@ export default function StaffDashboard() {
                   helperText="Take a live camera picture or upload a site photo showing ongoing repair work."
                   value={progressImage}
                   onChange={setProgressImage}
+                  presets={PROGRESS_PHOTO_PRESETS}
+                  presetLabel="Or attach a site progress preset:"
                   allowClear={true}
                   accentColor="amber"
                 />
               ) : (
                 <PhotoCaptureField
                   label="Attach Proof of Completion Photograph (After-Repair)"
-                  helperText="Take a finishing photo with camera, browse a file, or pick a preset."
+                  helperText="Take a finishing photo with camera, browse a file, or pick a relevant repair preset."
                   value={completionImage}
                   onChange={setCompletionImage}
-                  presets={COMPLETION_PHOTOS}
+                  presets={COMPLETION_PHOTO_PRESETS}
+                  presetLabel="Or choose a quick completion preset:"
                   accentColor="emerald"
                 />
               )}

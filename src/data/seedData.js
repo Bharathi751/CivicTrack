@@ -164,7 +164,7 @@ export const INITIAL_ISSUES = [
     images: [
       '/images/issues/water-leakage.jpg'
     ],
-    completion_image: 'https://images.unsplash.com/photo-1584467735871-8e85353a8413?auto=format&fit=crop&w=800&q=80',
+    completion_image: '/images/completions/water-valve-repaired.jpg',
     work_notes: 'Underground junction excavated, replacement PVC sleeve installed and tested under pressure. Trench backfilled and road surface reinstated.',
     created_at: '2026-10-10T08:00:00Z',
     updated_at: '2026-10-12T15:45:00Z',

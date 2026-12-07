@@ -43,7 +43,13 @@ export function initLocalStorage() {
   
   const storedIssues = safeGet(KEYS.ISSUES, null);
   // Auto-upgrade stored issues if empty or if legacy Unsplash URLs are detected
-  if (!storedIssues || (Array.isArray(storedIssues) && storedIssues.some(i => i.images?.[0]?.includes('unsplash')))) {
+  if (
+    !storedIssues ||
+    (Array.isArray(storedIssues) &&
+      storedIssues.some(
+        (i) => i.images?.[0]?.includes('unsplash') || i.completion_image?.includes('unsplash')
+      ))
+  ) {
     safeSet(KEYS.ISSUES, INITIAL_ISSUES);
   }
 
