@@ -8,6 +8,7 @@ import {
   AlertCircle,
   Upload
 } from 'lucide-react';
+import { compressMediaToDataUrl, readAndCompressImageFile } from '../../utils/imageCompression';
 
 /**
  * Live Camera Capture Modal
@@ -122,34 +123,11 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture }) {
 
   if (!isOpen) return null;
 
-  const compressImageDataUrl = (sourceCanvasOrImg, sourceWidth, sourceHeight) => {
-    const MAX_DIM = 1200;
-    let targetW = sourceWidth;
-    let targetH = sourceHeight;
-
-    if (targetW > MAX_DIM || targetH > MAX_DIM) {
-      if (targetW >= targetH) {
-        targetH = Math.round((targetH * MAX_DIM) / targetW);
-        targetW = MAX_DIM;
-      } else {
-        targetW = Math.round((targetW * MAX_DIM) / targetH);
-        targetH = MAX_DIM;
-      }
-    }
-
-    const outCanvas = document.createElement('canvas');
-    outCanvas.width = targetW;
-    outCanvas.height = targetH;
-    const ctx = outCanvas.getContext('2d');
-    ctx.drawImage(sourceCanvasOrImg, 0, 0, targetW, targetH);
-    return outCanvas.toDataURL('image/jpeg', 0.85);
-  };
-
   const handleSnapPhoto = () => {
     const video = videoRef.current;
     if (!video || video.videoWidth === 0 || video.videoHeight === 0) return;
 
-    const dataUrl = compressImageDataUrl(video, video.videoWidth, video.videoHeight);
+    const dataUrl = compressMediaToDataUrl(video, video.videoWidth, video.videoHeight);
     setCapturedDataUrl(dataUrl);
     stopCameraStream();
   };
@@ -170,22 +148,17 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture }) {
     setFacingMode((prev) => (prev === 'environment' ? 'user' : 'environment'));
   };
 
-  const handleNativeCameraFile = (e) => {
+  const handleNativeCameraFile = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const img = new Image();
-      img.onload = () => {
-        const compressed = compressImageDataUrl(img, img.width, img.height);
-        stopCameraStream();
-        onCapture(compressed);
-        onClose();
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
+    try {
+      const compressed = await readAndCompressImageFile(file);
+      stopCameraStream();
+      onCapture(compressed);
+      onClose();
+    } catch {
+      setCameraError('Could not read the selected photo. Please try again.');
+    }
   };
 
   return (

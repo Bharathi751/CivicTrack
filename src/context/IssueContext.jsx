@@ -208,7 +208,7 @@ export function IssueProvider({ children }) {
   };
 
   // Staff / Vendor: Update work notes & progress / complete repair
-  const submitVendorWorkUpdate = (issueId, { newStatus, workNotes, completionImage }) => {
+  const submitVendorWorkUpdate = (issueId, { newStatus, workNotes, progressImage, completionImage }) => {
     const target = issues.find((i) => i.issue_id === Number(issueId));
     if (!target) return;
 
@@ -221,6 +221,7 @@ export function IssueProvider({ children }) {
           ...i,
           status: newStatus,
           work_notes: workNotes || i.work_notes,
+          progress_image: progressImage || i.progress_image || null,
           completion_image: completionImage || i.completion_image,
           updated_at: new Date().toISOString(),
           resolved_at: isResolved ? new Date().toISOString() : i.resolved_at

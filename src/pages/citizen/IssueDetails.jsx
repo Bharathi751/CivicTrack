@@ -7,6 +7,7 @@ import PriorityBadge from '../../components/common/PriorityBadge';
 import Timeline from '../../components/issues/Timeline';
 import LeafletMap from '../../components/map/LeafletMap';
 import BackButton from '../../components/common/BackButton';
+import PhotoCaptureField from '../../components/common/PhotoCaptureField';
 import {
   MapPin,
   Calendar,
@@ -51,6 +52,7 @@ export default function IssueDetails() {
   const [vendorUpdateOpen, setVendorUpdateOpen] = useState(false);
   const [vendorNotes, setVendorNotes] = useState('');
   const [vendorStatus, setVendorStatus] = useState('in_progress');
+  const [vendorProgressPhoto, setVendorProgressPhoto] = useState(null);
   const [vendorPhoto, setVendorPhoto] = useState(
     'https://images.unsplash.com/photo-1584467735871-8e85353a8413?auto=format&fit=crop&w=800&q=80'
   );
@@ -101,6 +103,7 @@ export default function IssueDetails() {
     submitVendorWorkUpdate(issue.issue_id, {
       newStatus: vendorStatus,
       workNotes: vendorNotes,
+      progressImage: vendorStatus === 'in_progress' ? vendorProgressPhoto : issue.progress_image,
       completionImage: vendorStatus === 'resolved' ? vendorPhoto : null
     });
     setVendorUpdateOpen(false);
@@ -173,8 +176,14 @@ export default function IssueDetails() {
             </div>
           </div>
           <button
-            onClick={() => setVendorUpdateOpen(true)}
-            className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition flex items-center gap-1.5"
+            onClick={() => {
+              setVendorStatus(issue.status === 'assigned' ? 'in_progress' : 'resolved');
+              setVendorNotes(issue.work_notes || '');
+              setVendorProgressPhoto(issue.progress_image || null);
+              if (issue.completion_image) setVendorPhoto(issue.completion_image);
+              setVendorUpdateOpen(true);
+            }}
+            className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer"
           >
             <Edit3 className="w-3.5 h-3.5" />
             Submit Work Progress / Close Repair
@@ -241,6 +250,19 @@ export default function IssueDetails() {
                     className="w-full h-52 object-cover rounded-xl border border-slate-200 shadow-xs"
                   />
                 </div>
+
+                {issue.progress_image && (
+                  <div>
+                    <span className="text-[11px] font-semibold text-amber-600 block mb-1">
+                      🛠️ Work In Progress Site Photo
+                    </span>
+                    <img
+                      src={issue.progress_image}
+                      alt="Work in progress"
+                      className="w-full h-52 object-cover rounded-xl border-2 border-amber-300 shadow-xs"
+                    />
+                  </div>
+                )}
 
                 {issue.completion_image && (
                   <div>
@@ -480,20 +502,23 @@ export default function IssueDetails() {
                 />
               </div>
 
-              {vendorStatus === 'resolved' && (
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Proof of Completion Photo
-                  </label>
-                  <img
-                    src={vendorPhoto}
-                    alt="After repair preview"
-                    className="w-full h-32 object-cover rounded-lg border border-slate-200 mb-2"
-                  />
-                  <span className="text-[10px] text-emerald-600 font-semibold block">
-                    ✓ Verified resolution photo ready to attach
-                  </span>
-                </div>
+              {vendorStatus === 'in_progress' ? (
+                <PhotoCaptureField
+                  label="Attach On-Site Work Progress Photo (Optional)"
+                  helperText="Take a picture with camera or attach an image showing active work on site."
+                  value={vendorProgressPhoto}
+                  onChange={setVendorProgressPhoto}
+                  allowClear={true}
+                  accentColor="amber"
+                />
+              ) : (
+                <PhotoCaptureField
+                  label="Proof of Completion Photo (After-Repair)"
+                  helperText="Take a finishing photo with camera or upload after-repair proof."
+                  value={vendorPhoto}
+                  onChange={setVendorPhoto}
+                  accentColor="emerald"
+                />
               )}
 
               <div className="flex justify-end gap-2 pt-2">

@@ -6,6 +6,7 @@ import LocationPicker from '../../components/map/LocationPicker';
 import BackButton from '../../components/common/BackButton';
 import CameraCaptureModal from '../../components/common/CameraCaptureModal';
 import { findDuplicateCandidates } from '../../utils/duplicateDetector';
+import { readAndCompressImageFile } from '../../utils/imageCompression';
 import {
   MapPin,
   Upload,
@@ -73,40 +74,17 @@ export default function ReportIssue() {
     return findDuplicateCandidates(tempIssue, issues).slice(0, 2);
   }, [title, description, categoryId, latitude, longitude, issues]);
 
-  const handleFileUpload = (e, sourceType = 'upload') => {
+  const handleFileUpload = async (e, sourceType = 'upload') => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      const img = new Image();
-      img.onload = () => {
-        const MAX_DIM = 1200;
-        let w = img.width;
-        let h = img.height;
-        if (w > MAX_DIM || h > MAX_DIM) {
-          if (w >= h) {
-            h = Math.round((h * MAX_DIM) / w);
-            w = MAX_DIM;
-          } else {
-            w = Math.round((w * MAX_DIM) / h);
-            h = MAX_DIM;
-          }
-        }
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-        setImagePreview(canvas.toDataURL('image/jpeg', 0.85));
-        setPhotoSource(sourceType);
-      };
-      img.onerror = () => {
-        setImagePreview(reader.result);
-        setPhotoSource(sourceType);
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
+    try {
+      const compressed = await readAndCompressImageFile(file);
+      setImagePreview(compressed);
+      setPhotoSource(sourceType);
+    } catch {
+      // Keep existing image preview on read error
+    }
   };
 
   const handleSubmit = (e) => {

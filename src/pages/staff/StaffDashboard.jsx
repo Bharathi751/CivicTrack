@@ -4,13 +4,13 @@ import { useAuth } from '../../context/AuthContext';
 import StatusBadge from '../../components/common/StatusBadge';
 import PriorityBadge from '../../components/common/PriorityBadge';
 import LeafletMap from '../../components/map/LeafletMap';
+import PhotoCaptureField from '../../components/common/PhotoCaptureField';
 import {
   Wrench,
   CheckCircle2,
   Clock,
   AlertTriangle,
   MapPin,
-  Camera,
   Edit3,
   Calendar,
   Navigation,
@@ -56,6 +56,7 @@ export default function StaffDashboard() {
   // Form states inside modal
   const [targetStatus, setTargetStatus] = useState('in_progress');
   const [workNotes, setWorkNotes] = useState('');
+  const [progressImage, setProgressImage] = useState(null);
   const [completionImage, setCompletionImage] = useState(COMPLETION_PHOTOS[0].url);
 
   const filteredIssues = assignedIssues.filter((i) => {
@@ -76,6 +77,7 @@ export default function StaffDashboard() {
     setSelectedIssue(issue);
     setTargetStatus(issue.status === 'assigned' ? 'in_progress' : 'resolved');
     setWorkNotes(issue.work_notes || '');
+    setProgressImage(issue.progress_image || null);
     setCompletionImage(issue.completion_image || COMPLETION_PHOTOS[0].url);
     setUpdateModalOpen(true);
   };
@@ -87,12 +89,14 @@ export default function StaffDashboard() {
     submitVendorWorkUpdate(selectedIssue.issue_id, {
       newStatus: targetStatus,
       workNotes: workNotes.trim(),
+      progressImage: targetStatus === 'in_progress' ? progressImage : selectedIssue.progress_image,
       completionImage: targetStatus === 'resolved' ? completionImage : null
     });
 
     setUpdateModalOpen(false);
     setSelectedIssue(null);
     setWorkNotes('');
+    setProgressImage(null);
   };
 
   return (
@@ -307,10 +311,36 @@ export default function StaffDashboard() {
                     </div>
                   </div>
 
-                  {issue.work_notes && (
-                    <div className="p-3 bg-amber-50/80 rounded-xl border border-amber-200 text-xs">
-                      <span className="font-bold text-amber-900 block mb-0.5">Latest Work Progress Note:</span>
-                      <p className="text-amber-800">{issue.work_notes}</p>
+                  {(issue.work_notes || issue.progress_image || issue.completion_image) && (
+                    <div className="p-3 bg-amber-50/80 rounded-xl border border-amber-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <span className="font-bold text-amber-900 block mb-0.5">Latest Work Progress Note:</span>
+                        <p className="text-amber-800">{issue.work_notes || 'Site photo uploaded'}</p>
+                      </div>
+                      {(issue.completion_image || issue.progress_image) && (
+                        <div className="flex items-center gap-2 shrink-0">
+                          {issue.progress_image && (
+                            <div className="text-center">
+                              <img
+                                src={issue.progress_image}
+                                alt="In-progress work"
+                                className="w-16 h-12 object-cover rounded-lg border border-amber-300"
+                              />
+                              <span className="text-[9px] font-bold text-amber-800 block mt-0.5">In Progress</span>
+                            </div>
+                          )}
+                          {issue.completion_image && (
+                            <div className="text-center">
+                              <img
+                                src={issue.completion_image}
+                                alt="Completed repair"
+                                className="w-16 h-12 object-cover rounded-lg border border-emerald-400"
+                              />
+                              <span className="text-[9px] font-bold text-emerald-700 block mt-0.5">Finished</span>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -430,35 +460,24 @@ export default function StaffDashboard() {
                 />
               </div>
 
-              {targetStatus === 'resolved' && (
-                <div className="space-y-2">
-                  <label className="block text-xs font-bold text-slate-700">
-                    Attach Proof of Completion Photograph (After-Repair)
-                  </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    {COMPLETION_PHOTOS.map((photo, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => setCompletionImage(photo.url)}
-                        className={`p-1 rounded-lg border text-left overflow-hidden transition cursor-pointer ${
-                          completionImage === photo.url
-                            ? 'ring-2 ring-emerald-600 border-emerald-600'
-                            : 'border-slate-200'
-                        }`}
-                      >
-                        <img
-                          src={photo.url}
-                          alt={photo.name}
-                          className="w-full h-16 object-cover rounded"
-                        />
-                        <span className="text-[10px] font-bold text-slate-700 block truncate mt-1">
-                          {photo.name}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
+              {targetStatus === 'in_progress' ? (
+                <PhotoCaptureField
+                  label="Attach On-Site Work Progress Photo (Optional)"
+                  helperText="Take a live camera picture or upload a site photo showing ongoing repair work."
+                  value={progressImage}
+                  onChange={setProgressImage}
+                  allowClear={true}
+                  accentColor="amber"
+                />
+              ) : (
+                <PhotoCaptureField
+                  label="Attach Proof of Completion Photograph (After-Repair)"
+                  helperText="Take a finishing photo with camera, browse a file, or pick a preset."
+                  value={completionImage}
+                  onChange={setCompletionImage}
+                  presets={COMPLETION_PHOTOS}
+                  accentColor="emerald"
+                />
               )}
 
               <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">

@@ -284,6 +284,19 @@ export default function TrackIssue() {
                 />
               </div>
 
+              {matchedIssue.progress_image && (
+                <div>
+                  <span className="text-[11px] font-semibold text-amber-600 block mb-1">
+                    🛠️ On-Site Work In Progress Photo
+                  </span>
+                  <img
+                    src={matchedIssue.progress_image}
+                    alt="Work in progress"
+                    className="w-full h-48 rounded-xl object-cover border-2 border-amber-300 shadow-xs"
+                  />
+                </div>
+              )}
+
               {matchedIssue.completion_image && (
                 <div>
                   <span className="text-[11px] font-semibold text-emerald-600 block mb-1">
