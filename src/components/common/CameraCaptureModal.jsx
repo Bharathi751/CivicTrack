@@ -59,12 +59,19 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture }) {
           },
           audio: false
         });
-      } catch {
-        // Fallback if specific facingMode constraint is rejected (e.g., some laptop webcams)
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: true,
-          audio: false
-        });
+      } catch (firstErr) {
+        // Only fall back to generic video constraint if facingMode/resolution is unsupported
+        if (
+          firstErr?.name === 'OverconstrainedError' ||
+          firstErr?.name === 'ConstraintNotSatisfiedError'
+        ) {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false
+          });
+        } else {
+          throw firstErr;
+        }
       }
 
       streamRef.current = stream;
@@ -75,15 +82,15 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture }) {
     } catch (err) {
       if (err?.name === 'NotAllowedError' || err?.name === 'PermissionDeniedError') {
         setCameraError(
-          'Camera permission was denied. Allow camera access in your browser, or tap "Open Device Camera" below.'
+          'Browser camera permission was blocked or dismissed. If Android says "Close any bubbles or overlays", close floating sidebars, chat bubbles, or screen recorders and tap "Retry Permission" — OR tap "Open Phone Camera" below to capture directly without browser popups.'
         );
       } else if (err?.name === 'NotFoundError' || err?.name === 'DevicesNotFoundError') {
         setCameraError(
-          'No active camera was detected on this device. You can still use "Open Device Camera" or upload an image file.'
+          'No active camera was detected on this device. Tap "Open Phone Camera" below or upload an image file.'
         );
       } else {
         setCameraError(
-          'Unable to start live camera feed. Tap "Open Device Camera" below to take a photo directly.'
+          'Unable to start live camera feed. Tap "Open Phone Camera" below to take a photo directly.'
         );
       }
     } finally {
@@ -232,19 +239,29 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture }) {
                 className="w-full h-full object-contain"
               />
             ) : cameraError ? (
-              <div className="p-6 text-center space-y-3 max-w-sm">
-                <AlertCircle className="w-10 h-10 text-amber-400 mx-auto" />
-                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              <div className="p-4 sm:p-6 text-center space-y-3.5 max-w-md">
+                <AlertCircle className="w-9 h-9 sm:w-10 sm:h-10 text-amber-400 mx-auto" />
+                <p className="text-[11px] sm:text-xs text-slate-200 leading-relaxed">
                   {cameraError}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => nativeCameraInputRef.current?.click()}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition cursor-pointer"
-                >
-                  <Camera className="w-4 h-4" />
-                  <span>Open Device Camera</span>
-                </button>
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => nativeCameraInputRef.current?.click()}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition cursor-pointer"
+                  >
+                    <Camera className="w-4 h-4" />
+                    <span>Open Phone Camera</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => startCamera(facingMode)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 font-bold text-xs transition cursor-pointer"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>Retry Permission</span>
+                  </button>
+                </div>
               </div>
             ) : (
               <>
